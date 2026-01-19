@@ -302,6 +302,19 @@ void Sub::one_hz_loop()
 
     attitude_control.set_notch_sample_rate(AP::scheduler().get_filtered_loop_rate_hz());
     pos_control.get_accel_z_pid().set_notch_sample_rate(AP::scheduler().get_filtered_loop_rate_hz());
+
+// ========== 适配原生代码风格的写法（无参数拼接、无格式安全问题） ==========
+// 1. 声明全局g2实例（确保Parameters.cpp中已创建全局g2）
+extern ParametersG2 g2;
+
+// 2. 直接读取参数，不通过中间变量拼接字符串（避免内存/格式问题）
+// 3. 改用原生send_text写法：格式字符串+参数列表（和你正常的代码逻辑一致）
+gcs().send_text(MAV_SEVERITY_INFO, 
+                "STAR_PARAM: r=%.1fcm, x=%.1fcm, y=%.1fcm", 
+                g2.star_radius_cm.get(),  // 直接传参数值，不存中间变量
+                g2.star_x_cm.get(),
+                g2.star_y_cm.get());
+// ====================================================
 }
 
 void Sub::read_AHRS()

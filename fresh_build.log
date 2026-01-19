@@ -1,0 +1,287 @@
+Waf: Entering directory `/cygdrive/d/ardupilot/build/Pixhawk1'
+Checking for env.py
+env added ENABLE_DFU_BOOT=0
+env added WITH_FATFS=1
+env added PROCESS_STACK=0x1C00
+env added MAIN_STACK=0x600
+env added IOMCU_FW=0
+env added PERIPH_FW=0
+env added HAL_NUM_CAN_IFACES=2
+env added HAL_CANFD_SUPPORTED=0
+env added BOARD_FLASH_SIZE=2048
+env added EXT_FLASH_SIZE_MB=0
+env added INT_FLASH_PRIMARY=False
+env added ENABLE_CRASHDUMP=True
+env appended CPU_FLAGS=['-mcpu=cortex-m4', '-mfpu=fpv4-sp-d16', '-mfloat-abi=hard', '-DARM_MATH_CM4', '-u_printf_float']
+env added CORTEX=cortex-m4
+env added APJ_BOARD_ID=9
+env added APJ_BOARD_TYPE=STM32F427xx
+env added USBID=0x1209/0x5741
+env added FLASH_RESERVE_START_KB=16
+env added EXT_FLASH_RESERVE_START_KB=0
+env added FLASH_TOTAL=2080768
+env added HAS_EXTERNAL_FLASH_SECTIONS=0
+env added CHIBIOS_BUILD_FLAGS=USE_FATFS=yes CHIBIOS_STARTUP_MK=os/common/startup/ARMCMx/compilers/GCC/mk/startup_stm32f4xx.mk CHIBIOS_PLATFORM_MK=os/hal/ports/STM32/STM32F4xx/platform.mk MCU=cortex-m4 ENV_UDEFS=-DCHPRINTF_USE_FLOAT=1
+Embedding file bootloader.bin:/cygdrive/d/ardupilot/Tools/bootloaders/Pixhawk1_bl.bin
+Embedding file hwdef.dat:/cygdrive/d/ardupilot/build/Pixhawk1/hw.dat
+Embedding file io_firmware.bin:Tools/IO_Firmware/iofirmware_lowpolh.bin
+Embedding file io_firmware_dshot.bin:Tools/IO_Firmware/iofirmware_dshot_lowpolh.bin
+[ 4/11] Creating build/Pixhawk1/modules/ChibiOS/include_dirs
+[ 7/11] Processing dronecangen: modules/DroneCAN/DSDL/ardupilot modules/DroneCAN/DSDL/com modules/DroneCAN/DSDL/cuav modules/DroneCAN/DSDL/dronecan modules/DroneCAN/DSDL/mppt modules/DroneCAN/DSDL/tests modules/DroneCAN/DSDL/uavcan
+expanding ardupilot.gnss.RelPosHeading
+expanding mppt.Stream
+expanding uavcan.equipment.hardpoint.Command
+expanding uavcan.protocol.dynamic_node_id.Allocation
+expanding ardupilot.equipment.power.BatteryInfoAux
+expanding uavcan.CoarseOrientation
+expanding uavcan.equipment.gnss.ECEFPositionVelocity
+expanding uavcan.protocol.debug.LogLevel
+expanding com.volz.servo.ActuatorStatus
+expanding uavcan.equipment.actuator.ArrayCommand
+expanding uavcan.equipment.ice.FuelTankStatus
+expanding uavcan.protocol.dynamic_node_id.server.Discovery
+expanding com.hobbywing.esc.StatusMsg3
+expanding cuav.equipment.power.CBAT
+expanding uavcan.equipment.gnss.Fix2
+expanding uavcan.protocol.dynamic_node_id.server.Entry
+expanding ardupilot.equipment.power.BatteryCells
+expanding com.xacti.GnssStatus
+expanding uavcan.equipment.actuator.Status
+expanding uavcan.equipment.indication.BeepCommand
+expanding uavcan.protocol.enumeration.Indication
+expanding com.hobbywing.esc.SelfTest
+expanding uavcan.equipment.actuator.Command
+expanding uavcan.equipment.ice.reciprocating.Status
+expanding uavcan.protocol.file.EntryType
+expanding com.hobbywing.esc.SetLED
+expanding uavcan.equipment.air_data.StaticTemperature
+expanding uavcan.protocol.GlobalTimeSync
+expanding uavcan.protocol.file.Error
+expanding com.hobbywing.esc.SetReportingFrequency
+expanding uavcan.equipment.air_data.Sideslip
+expanding uavcan.equipment.power.BatteryInfo
+expanding uavcan.protocol.file.Path
+expanding ardupilot.indication.NotifyState
+expanding dronecan.remoteid.OperatorID
+expanding uavcan.equipment.camera_gimbal.Status
+expanding uavcan.protocol.DataTypeKind
+expanding uavcan.protocol.param.Empty
+expanding com.hobbywing.esc.SetID
+expanding uavcan.equipment.camera_gimbal.AngularCommand
+expanding uavcan.protocol.GetNodeInfo
+expanding ardupilot.equipment.power.BatteryContinuous
+expanding dronecan.protocol.CanStats
+expanding uavcan.equipment.air_data.RawAirData
+expanding uavcan.protocol.NodeStatus
+expanding uavcan.protocol.param.NumericValue
+expanding com.hex.equipment.flow.Measurement
+expanding dronecan.sensors.hygrometer.Hygrometer
+expanding uavcan.equipment.gnss.RTCMStream
+expanding uavcan.protocol.HardwareVersion
+expanding uavcan.tunnel.SerialConfig
+expanding com.hobbywing.esc.GetMaintenanceInformation
+expanding uavcan.equipment.device.Temperature
+expanding uavcan.protocol.RestartNode
+expanding ardupilot.equipment.power.BatteryPeriodic
+expanding mppt.OutputEnable
+expanding uavcan.protocol.GetTransportStats
+expanding com.hobbywing.esc.GetEscID
+expanding dronecan.remoteid.BasicID
+expanding uavcan.equipment.esc.RPMCommand
+expanding uavcan.protocol.AccessCommandShell
+expanding ardupilot.indication.SafetyState
+expanding dronecan.remoteid.ArmStatus
+expanding uavcan.equipment.air_data.StaticPressure
+expanding uavcan.navigation.GlobalNavigationSolution
+expanding uavcan.tunnel.Broadcast
+expanding com.hobbywing.esc.RawCommand
+expanding dronecan.remoteid.SecureCommand
+expanding uavcan.protocol.debug.LogMessage
+expanding uavcan.tunnel.Protocol
+expanding com.hobbywing.esc.StatusMsg1
+expanding dronecan.remoteid.Location
+expanding uavcan.equipment.camera_gimbal.Mode
+expanding uavcan.protocol.GetDataTypeInfo
+expanding ardupilot.equipment.trafficmonitor.TrafficReport
+expanding uavcan.Timestamp
+expanding uavcan.equipment.camera_gimbal.GEOPOICommand
+expanding uavcan.protocol.CANIfaceStats
+expanding uavcan.protocol.param.Value
+expanding com.hobbywing.esc.SetAngle
+expanding uavcan.equipment.hardpoint.Status
+expanding uavcan.protocol.dynamic_node_id.server.RequestVote
+expanding ardupilot.indication.Button
+expanding dronecan.protocol.Stats
+expanding uavcan.equipment.esc.Status
+expanding uavcan.protocol.debug.KeyValue
+expanding uavcan.tunnel.Targetted
+expanding com.himark.servo.ServoInfo
+expanding dronecan.sensors.rc.RCInput
+expanding uavcan.equipment.gnss.Fix
+expanding uavcan.protocol.dynamic_node_id.server.AppendEntries
+expanding ardupilot.equipment.proximity_sensor.Proximity
+expanding com.xacti.CopterAttStatus
+expanding uavcan.equipment.ahrs.MagneticFieldStrength
+expanding uavcan.equipment.indication.SingleLightCommand
+expanding uavcan.protocol.file.BeginFirmwareUpdate
+expanding com.hobbywing.esc.GetMajorConfig
+expanding uavcan.equipment.ice.reciprocating.CylinderStatus
+expanding uavcan.protocol.enumeration.Begin
+expanding com.hobbywing.esc.SetBaud
+expanding uavcan.equipment.ahrs.MagneticFieldStrength2
+expanding uavcan.equipment.indication.RGB565
+expanding uavcan.protocol.file.GetInfo
+expanding ardupilot.gnss.Status
+expanding com.xacti.GnssStatusReq
+expanding uavcan.equipment.air_data.TrueAirspeed
+expanding uavcan.equipment.indication.LightsCommand
+expanding uavcan.protocol.file.GetDirectoryEntryInfo
+expanding ardupilot.gnss.Heading
+expanding com.xacti.GimbalControlData
+expanding uavcan.equipment.ahrs.RawIMU
+expanding uavcan.equipment.power.CircuitStatus
+expanding uavcan.protocol.file.Delete
+expanding ardupilot.gnss.MovingBaselineData
+expanding com.xacti.GimbalAttitudeStatus
+expanding uavcan.equipment.ahrs.Solution
+expanding uavcan.equipment.power.PrimaryPowerSupplyStatus
+expanding uavcan.protocol.file.Read
+expanding com.hobbywing.esc.SetDirection
+expanding uavcan.equipment.air_data.AngleOfAttack
+expanding uavcan.equipment.safety.ArmingStatus
+expanding uavcan.protocol.file.Write
+expanding com.himark.servo.ServoCmd
+expanding dronecan.remoteid.SelfID
+expanding uavcan.equipment.air_data.IndicatedAirspeed
+expanding uavcan.equipment.range_sensor.Measurement
+expanding uavcan.protocol.param.ExecuteOpcode
+expanding com.hobbywing.esc.SetThrottleSource
+expanding uavcan.equipment.gnss.Auxiliary
+expanding uavcan.protocol.SoftwareVersion
+expanding uavcan.tunnel.Call
+expanding com.hobbywing.esc.StatusMsg2
+expanding dronecan.remoteid.System
+expanding uavcan.equipment.esc.RawCommand
+expanding uavcan.protocol.Panic
+expanding uavcan.protocol.param.GetSet
+
+[11/11] Linking build/Pixhawk1/modules/ChibiOS/libch.a
+[1/114] ChibiOS: Compiling crt0_v7m.S
+[2/114] ChibiOS: Compiling vectors.S
+[3/114] ChibiOS: Compiling chcoreasm.S
+[4/114] ChibiOS: Compiling ff.c
+[5/114] ChibiOS: Compiling ffunicode.c
+[6/114] ChibiOS: Compiling chcore.c
+[7/114] ChibiOS: Compiling crt1.c
+[8/114] ChibiOS: Compiling bufstreams.c
+[9/114] ChibiOS: Compiling chprintf.c
+[10/114] ChibiOS: Compiling chscanf.c
+[11/114] ChibiOS: Compiling memstreams.c
+[12/114] ChibiOS: Compiling nullstreams.c
+[13/114] ChibiOS: Compiling osal.c
+[14/114] ChibiOS: Compiling hal_adc_lld.c
+[15/114] ChibiOS: Compiling hal_can_lld.c
+[16/114] ChibiOS: Compiling hal_crypto_lld.c
+[17/114] ChibiOS: Compiling hal_dac_lld.c
+[18/114] ChibiOS: Compiling stm32_dma.c
+[19/114] ChibiOS: Compiling stm32_exti.c
+[20/114] ChibiOS: Compiling hal_pal_lld.c
+[21/114] ChibiOS: Compiling hal_i2c_lld.c
+[22/114] ChibiOS: Compiling hal_mac_lld.c
+[23/114] ChibiOS: Compiling hal_usb_lld.c
+[24/114] ChibiOS: Compiling hal_wspi_lld.c
+[25/114] ChibiOS: Compiling hal_rtc_lld.c
+[26/114] ChibiOS: Compiling hal_sdc_lld.c
+[27/114] ChibiOS: Compiling hal_i2s_lld.c
+[28/114] ChibiOS: Compiling hal_spi_lld.c
+[29/114] ChibiOS: Compiling hal_st_lld.c
+[30/114] ChibiOS: Compiling hal_eicu_lld.c
+[31/114] ChibiOS: Compiling hal_gpt_lld.c
+[32/114] ChibiOS: Compiling hal_icu_lld.c
+[33/114] ChibiOS: Compiling hal_pwm_lld.c
+[34/114] ChibiOS: Compiling hal_serial_lld.c
+[35/114] ChibiOS: Compiling hal_uart_lld.c
+[36/114] ChibiOS: Compiling hal_wdg_lld.c
+[37/114] ChibiOS: Compiling hal_efl_lld.c
+[38/114] ChibiOS: Compiling hal_lld.c
+[39/114] ChibiOS: Compiling stm32_isr.c
+[40/114] ChibiOS: Compiling nvic.c
+[41/114] ChibiOS: Compiling hal.c
+[42/114] ChibiOS: Compiling hal_adc.c
+[43/114] ChibiOS: Compiling hal_buffers.c
+[44/114] ChibiOS: Compiling hal_can.c
+[45/114] ChibiOS: Compiling hal_crypto.c
+[46/114] ChibiOS: Compiling hal_dac.c
+[47/114] ChibiOS: Compiling hal_efl.c
+[48/114] ChibiOS: Compiling hal_eicu.c
+[49/114] ChibiOS: Compiling hal_flash.c
+[50/114] ChibiOS: Compiling hal_gpt.c
+[51/114] ChibiOS: Compiling hal_i2c.c
+[52/114] ChibiOS: Compiling hal_i2s.c
+[53/114] ChibiOS: Compiling hal_icu.c
+[54/114] ChibiOS: Compiling hal_mac.c
+[55/114] ChibiOS: Compiling hal_mmc_spi.c
+[56/114] ChibiOS: Compiling hal_mmcsd.c
+[57/114] ChibiOS: Compiling hal_pal.c
+[58/114] ChibiOS: Compiling hal_pwm.c
+[59/114] ChibiOS: Compiling hal_queues.c
+[60/114] ChibiOS: Compiling hal_rtc.c
+[61/114] ChibiOS: Compiling hal_sdc.c
+[62/114] ChibiOS: Compiling hal_serial.c
+[63/114] ChibiOS: Compiling hal_serial_usb.c
+[64/114] ChibiOS: Compiling hal_sio.c
+[65/114] ChibiOS: Compiling hal_spi.c
+[66/114] ChibiOS: Compiling hal_st.c
+[67/114] ChibiOS: Compiling hal_trng.c
+[68/114] ChibiOS: Compiling hal_uart.c
+[69/114] ChibiOS: Compiling hal_usb.c
+[70/114] ChibiOS: Compiling hal_wdg.c
+[71/114] ChibiOS: Compiling hal_wspi.c
+[72/114] ChibiOS: Compiling chdelegates.c
+[73/114] ChibiOS: Compiling chfactory.c
+[74/114] ChibiOS: Compiling chmboxes.c
+[75/114] ChibiOS: Compiling chmemcore.c
+[76/114] ChibiOS: Compiling chmemheaps.c
+[77/114] ChibiOS: Compiling chmempools.c
+[78/114] ChibiOS: Compiling chobjcaches.c
+[79/114] ChibiOS: Compiling chpipes.c
+[80/114] ChibiOS: Compiling chcond.c
+[81/114] ChibiOS: Compiling chdebug.c
+[82/114] ChibiOS: Compiling chdynamic.c
+[83/114] ChibiOS: Compiling chevents.c
+[84/114] ChibiOS: Compiling chinstances.c
+[85/114] ChibiOS: Compiling chmsg.c
+[86/114] ChibiOS: Compiling chmtx.c
+[87/114] ChibiOS: Compiling chregistry.c
+[88/114] ChibiOS: Compiling chrfcu.c
+[89/114] ChibiOS: Compiling chschd.c
+[90/114] ChibiOS: Compiling chsem.c
+[91/114] ChibiOS: Compiling chstats.c
+[92/114] ChibiOS: Compiling chsys.c
+[93/114] ChibiOS: Compiling chthreads.c
+[94/114] ChibiOS: Compiling chtm.c
+[95/114] ChibiOS: Compiling chtrace.c
+[96/114] ChibiOS: Compiling chvt.c
+[97/114] ChibiOS: Compiling fatfs_diskio.c
+[98/114] ChibiOS: Compiling fatfs_syscall.c
+[99/114] ChibiOS: Compiling syscalls.c
+[100/114] ChibiOS: Compiling stubs.c
+[101/114] ChibiOS: Compiling board.c
+[102/114] ChibiOS: Compiling usbcfg.c
+[103/114] ChibiOS: Compiling usbcfg_dualcdc.c
+[104/114] ChibiOS: Compiling usbcfg_common.c
+[105/114] ChibiOS: Compiling flash.c
+[106/114] ChibiOS: Compiling malloc.c
+[107/114] ChibiOS: Compiling hrt.c
+[108/114] ChibiOS: Compiling stm32_util.c
+[109/114] ChibiOS: Compiling bouncebuffer.c
+[110/114] ChibiOS: Compiling watchdog.c
+[111/114] ChibiOS: Compiling ch.cpp
+[112/114] ChibiOS: Compiling CrashCatcher_armv7m.S
+[113/114] ChibiOS: Compiling CrashCatcher.c
+[114/114] ChibiOS: Compiling crashdump.c
+
+ChibiOS: Done!
+
+CrashCatcher: Done!
+

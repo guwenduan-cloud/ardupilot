@@ -387,6 +387,10 @@ public:
     AP_Float backup_origin_lat;
     AP_Float backup_origin_lon;
     AP_Float backup_origin_alt;
+
+    AP_Float star_radius_cm;
+    AP_Float star_x_cm;
+    AP_Float star_y_cm;
 };
 
 extern const AP_Param::Info        var_info[];

@@ -746,6 +746,10 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     // @User: Standard
     AP_GROUPINFO("ORIGIN_ALT", 21, ParametersG2, backup_origin_alt, 0),
 
+    AP_GROUPINFO("STAR_R_CM", 22, ParametersG2, star_radius_cm, 1000),
+    AP_GROUPINFO("STAR_X_CM", 23, ParametersG2, star_x_cm, 0),
+    AP_GROUPINFO("STAR_Y_CM", 24, ParametersG2, star_y_cm, 0),
+
     AP_GROUPEND
 };
 
@@ -756,6 +760,10 @@ ParametersG2::ParametersG2()
 {
     AP_Param::setup_object_defaults(this, var_info);
 }
+
+//创建全局实例
+ParametersG2 g2;
+//------------------
 
 const AP_Param::ConversionInfo conversion_table[] = {
     { Parameters::k_param_fs_batt_voltage,   0,      AP_PARAM_FLOAT,  "BATT_LOW_VOLT" },
