@@ -302,6 +302,18 @@ void Sub::one_hz_loop()
 
     attitude_control.set_notch_sample_rate(AP::scheduler().get_filtered_loop_rate_hz());
     pos_control.get_accel_z_pid().set_notch_sample_rate(AP::scheduler().get_filtered_loop_rate_hz());
+
+    // ========== 1Hz消息发送核心代码 ==========
+    // 读取自定义参数值
+    float star_r = g2.STAR_R_CM;  // 读取半径参数
+    float star_x = g2.STAR_X_CM;  // 读取X坐标参数
+    float star_y = g2.STAR_Y_CM;  // 读取Y坐标参数
+
+    // 发送格式化消息到地面站（Mission Planner可见）
+    // MAV_SEVERITY_INFO：消息级别（普通信息，显示为黑色/蓝色）
+    // 格式化字符串：清晰展示参数值，单位标注明确
+    gcs().send_text(MAV_SEVERITY_INFO, "STAR_PARAM: R=%0.1fcm, X=%0.1fcm, Y=%0.1fcm", star_r, star_x, star_y);
+
 }
 
 void Sub::read_AHRS()

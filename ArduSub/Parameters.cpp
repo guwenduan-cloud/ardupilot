@@ -746,6 +746,10 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     // @User: Standard
     AP_GROUPINFO("ORIGIN_ALT", 21, ParametersG2, backup_origin_alt, 0),
 
+    AP_GROUPINFO("STAR_R_CM", 22, ParametersG2, STAR_R_CM, 1000),
+    AP_GROUPINFO("STAR_X_CM", 23, ParametersG2, STAR_X_CM, 0),
+    AP_GROUPINFO("STAR_Y_CM", 24, ParametersG2, STAR_Y_CM, 0),
+
     AP_GROUPEND
 };
 

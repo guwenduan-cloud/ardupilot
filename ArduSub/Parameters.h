@@ -387,6 +387,10 @@ public:
     AP_Float backup_origin_lat;
     AP_Float backup_origin_lon;
     AP_Float backup_origin_alt;
+
+    AP_Float    STAR_R_CM;   // 半径参数（厘米），默认1000
+    AP_Float    STAR_X_CM;   // X坐标参数，默认0
+    AP_Float    STAR_Y_CM;
 };
 
 extern const AP_Param::Info        var_info[];
