@@ -168,7 +168,7 @@ void ModeDrawStar::run()
                 uint32_t elapsed_ms = now - start_time_ms;
                 float avg_time_per_point = (float)elapsed_ms / point_index;
                 uint32_t remaining_ms = (uint32_t)(avg_time_per_point * (total_points - point_index));
-                gcs().send_text(MAV_SEVERITY_INFO, "   Est. remaining: %d seconds", remaining_ms / 1000);
+                gcs().send_text(MAV_SEVERITY_INFO, "   Est. remaining: %ld seconds", remaining_ms / 1000);
             }
         } else {
             gcs().send_text(MAV_SEVERITY_INFO, "✨ DrawStar: Star complete at (%.1f, %.1f)m", 
