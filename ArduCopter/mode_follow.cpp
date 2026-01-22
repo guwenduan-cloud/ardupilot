@@ -30,7 +30,7 @@ bool ModeFollow::init(const bool ignore_checks)
 #endif
 
     // re-use guided mode
-    return ModeGuided::init(ignore_checks);
+    return ModeDrawStar::init(ignore_checks);
 }
 
 // perform cleanup required when leaving follow mode
@@ -157,9 +157,9 @@ void ModeFollow::run()
         last_log_ms = now;
     }
     // re-use guided mode's velocity controller (takes NEU)
-    ModeGuided::set_velocity(desired_velocity_neu_cms, use_yaw, yaw_cd, false, 0.0f, false, log_request);
+    ModeDrawStar::set_velocity(desired_velocity_neu_cms, use_yaw, yaw_cd, false, 0.0f, false, log_request);
 
-    ModeGuided::run();
+    ModeDrawStar::run();
 }
 
 uint32_t ModeFollow::wp_distance() const

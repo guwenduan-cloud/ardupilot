@@ -50,7 +50,8 @@ public:
         POSHOLD =      16,  // automatic position hold with manual override, with automatic throttle
         MANUAL =       19,  // Pass-through input with no stabilization
         MOTOR_DETECT = 20,  // Automatically detect motors orientation
-        SURFTRAK =     21   // Track distance above seafloor (hold range)
+        SURFTRAK =     21,   // Track distance above seafloor (hold range)
+        DrawStar =     24
     };
 
     // constructor
@@ -355,7 +356,39 @@ private:
     void guided_angle_control_start();
 };
 
+class ModeDrawStar : public ModeGuided
+{
+public:
+    using ModeGuided::ModeGuided;
 
+    virtual void run() override;
+    bool init(bool ignore_checks) override;
+    
+    bool requires_GPS() const override { return true; }
+    bool has_manual_throttle() const override { return false; }
+    bool allows_arming(bool from_gcs) const override { return true; }
+    bool is_autopilot() const override { return true; }
+    
+protected:
+    const char *name() const override { return "DRAWSTAR"; }
+    const char *name4() const override { return "DRAW"; }
+
+private:
+    bool set_next_target();
+    void generate_star_points();
+    float calculate_total_distance();
+    
+    Vector3f center_point;
+    Vector3f star_points[10];    // 五角星的10个顶点（5外+5内）
+    uint8_t draw_order[11];      // 绘制顺序（10个线段+回到起点）
+    float outer_radius_cm;       // 外半径
+    float inner_radius_cm;       // 内半径
+    uint8_t point_index;         // 当前点索引
+    uint8_t total_points;        // 总点数
+    uint32_t last_action_ms;     // 上次动作时间
+    uint32_t start_time_ms;      // 开始时间
+    bool star_completed;         // 是否完成
+};
 
 class ModeAuto : public ModeGuided
 {

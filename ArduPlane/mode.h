@@ -267,7 +267,7 @@ protected:
     bool _enter() override;
 };
 
-class ModeGuided : public Mode
+class ModeDrawStar : public Mode
 {
 public:
 

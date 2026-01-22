@@ -3,7 +3,7 @@
 #include "Tracker.h"
 #include <GCS_MAVLink/GCS.h>
 
-void ModeGuided::update()
+void ModeDrawStar::update()
 {
     static uint32_t last_debug;
     const uint32_t now = AP_HAL::millis();

@@ -45,7 +45,7 @@ public:
     void update() override;
 };
 
-class ModeGuided : public Mode {
+class ModeDrawStar : public Mode {
 public:
     Mode::Number number() const override { return Mode::Number::GUIDED; }
     bool requires_armed_servos() const override { return true; }

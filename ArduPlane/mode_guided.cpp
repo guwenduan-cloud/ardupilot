@@ -1,7 +1,7 @@
 #include "mode.h"
 #include "Plane.h"
 
-bool ModeGuided::_enter()
+bool ModeDrawStar::_enter()
 {
     plane.guided_throttle_passthru = false;
     /*
@@ -27,7 +27,7 @@ bool ModeGuided::_enter()
     return true;
 }
 
-void ModeGuided::update()
+void ModeDrawStar::update()
 {
 #if HAL_QUADPLANE_ENABLED
     if (plane.auto_state.vtol_loiter && plane.quadplane.available()) {
@@ -93,12 +93,12 @@ void ModeGuided::update()
 
 }
 
-void ModeGuided::navigate()
+void ModeDrawStar::navigate()
 {
     plane.update_loiter(active_radius_m);
 }
 
-bool ModeGuided::handle_guided_request(Location target_loc)
+bool ModeDrawStar::handle_guided_request(Location target_loc)
 {
     // add home alt if needed
     if (target_loc.relative_alt) {
@@ -111,14 +111,14 @@ bool ModeGuided::handle_guided_request(Location target_loc)
     return true;
 }
 
-void ModeGuided::set_radius_and_direction(const float radius, const bool direction_is_ccw)
+void ModeDrawStar::set_radius_and_direction(const float radius, const bool direction_is_ccw)
 {
     // constrain to (uint16_t) range for update_loiter()
     active_radius_m = constrain_int32(fabsf(radius), 0, UINT16_MAX);
     plane.loiter.direction = direction_is_ccw ? -1 : 1;
 }
 
-void ModeGuided::update_target_altitude()
+void ModeDrawStar::update_target_altitude()
 {
 #if OFFBOARD_GUIDED == ENABLED
     if (((plane.guided_state.target_alt_time_ms != 0) || plane.guided_state.target_alt > -0.001 )) { // target_alt now defaults to -1, and _time_ms defaults to zero.

@@ -1000,7 +1000,7 @@ private:
 #endif // MODE_FLOWHOLD_ENABLED
 
 
-class ModeGuided : public Mode {
+class ModeDrawStar : public Mode {
 
 public:
 #if AP_EXTERNAL_CONTROL_ENABLED
@@ -1146,11 +1146,11 @@ private:
 };
 
 
-class ModeGuidedNoGPS : public ModeGuided {
+class ModeGuidedNoGPS : public ModeDrawStar {
 
 public:
     // inherit constructor
-    using ModeGuided::Mode;
+    using ModeDrawStar::Mode;
     Number mode_number() const override { return Number::GUIDED_NOGPS; }
 
     bool init(bool ignore_checks) override;
@@ -1742,11 +1742,11 @@ private:
 
 // modes below rely on Guided mode so must be declared at the end (instead of in alphabetical order)
 
-class ModeAvoidADSB : public ModeGuided {
+class ModeAvoidADSB : public ModeDrawStar {
 
 public:
     // inherit constructor
-    using ModeGuided::Mode;
+    using ModeDrawStar::Mode;
     Number mode_number() const override { return Number::AVOID_ADSB; }
 
     bool init(bool ignore_checks) override;
@@ -1769,12 +1769,12 @@ private:
 };
 
 #if AP_FOLLOW_ENABLED
-class ModeFollow : public ModeGuided {
+class ModeFollow : public ModeDrawStar {
 
 public:
 
     // inherit constructor
-    using ModeGuided::Mode;
+    using ModeDrawStar::Mode;
     Number mode_number() const override { return Number::FOLLOW; }
 
     bool init(bool ignore_checks) override;

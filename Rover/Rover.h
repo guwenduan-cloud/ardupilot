@@ -92,7 +92,7 @@ public:
     friend class ModeAcro;
     friend class ModeAuto;
     friend class ModeCircle;
-    friend class ModeGuided;
+    friend class ModeDrawStar;
     friend class ModeHold;
     friend class ModeLoiter;
     friend class ModeSteering;
@@ -249,7 +249,7 @@ private:
     ModeHold mode_hold;
     ModeManual mode_manual;
     ModeAcro mode_acro;
-    ModeGuided mode_guided;
+    ModeDrawStar mode_guided;
     ModeAuto mode_auto;
     ModeLoiter mode_loiter;
     ModeSteering mode_steering;

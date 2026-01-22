@@ -600,6 +600,7 @@ private:
     ModeSurface mode_surface;
     ModeMotordetect mode_motordetect;
     ModeSurftrak mode_surftrak;
+    ModeDrawStar mode_DrawStar;
 
     // Auto
     AutoSubMode auto_mode;   // controls which auto controller is run

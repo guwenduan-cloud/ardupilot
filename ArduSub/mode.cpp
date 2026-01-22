@@ -59,7 +59,10 @@ Mode *Sub::mode_from_mode_num(const Mode::Number mode)
     case Mode::Number::MOTOR_DETECT:
         ret = &mode_motordetect;
         break;
-    default:
+    case Mode::Number::DrawStar:
+        ret = &mode_DrawStar;
+        break;
+        default:
         break;
     }
 

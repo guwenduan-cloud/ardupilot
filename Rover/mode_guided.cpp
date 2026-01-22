@@ -1,6 +1,6 @@
 #include "Rover.h"
 
-bool ModeGuided::_enter()
+bool ModeDrawStar::_enter()
 {
     // initialise submode to stop or loiter
     if (rover.is_boat()) {
@@ -19,7 +19,7 @@ bool ModeGuided::_enter()
     return true;
 }
 
-void ModeGuided::update()
+void ModeDrawStar::update()
 {
     switch (_guided_mode) {
         case SubMode::WP:
@@ -142,7 +142,7 @@ void ModeGuided::update()
 }
 
 // return heading (in degrees) and cross track error (in meters) for reporting to ground station (NAV_CONTROLLER_OUTPUT message)
-float ModeGuided::wp_bearing() const
+float ModeDrawStar::wp_bearing() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -161,7 +161,7 @@ float ModeGuided::wp_bearing() const
     return 0.0f;
 }
 
-float ModeGuided::nav_bearing() const
+float ModeDrawStar::nav_bearing() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -180,7 +180,7 @@ float ModeGuided::nav_bearing() const
     return 0.0f;
 }
 
-float ModeGuided::crosstrack_error() const
+float ModeDrawStar::crosstrack_error() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -199,7 +199,7 @@ float ModeGuided::crosstrack_error() const
     return 0.0f;
 }
 
-float ModeGuided::get_desired_lat_accel() const
+float ModeDrawStar::get_desired_lat_accel() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -219,7 +219,7 @@ float ModeGuided::get_desired_lat_accel() const
 }
 
 // return distance (in meters) to destination
-float ModeGuided::get_distance_to_destination() const
+float ModeDrawStar::get_distance_to_destination() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -239,7 +239,7 @@ float ModeGuided::get_distance_to_destination() const
 }
 
 // return true if vehicle has reached or even passed destination
-bool ModeGuided::reached_destination() const
+bool ModeDrawStar::reached_destination() const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -257,7 +257,7 @@ bool ModeGuided::reached_destination() const
 }
 
 // set desired speed in m/s
-bool ModeGuided::set_desired_speed(float speed)
+bool ModeDrawStar::set_desired_speed(float speed)
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -277,7 +277,7 @@ bool ModeGuided::set_desired_speed(float speed)
 }
 
 // get desired location
-bool ModeGuided::get_desired_location(Location& destination) const
+bool ModeDrawStar::get_desired_location(Location& destination) const
 {
     switch (_guided_mode) {
     case SubMode::WP:
@@ -304,7 +304,7 @@ bool ModeGuided::get_desired_location(Location& destination) const
 }
 
 // set desired location
-bool ModeGuided::set_desired_location(const Location &destination, Location next_destination)
+bool ModeDrawStar::set_desired_location(const Location &destination, Location next_destination)
 {
     if (use_scurves_for_navigation()) {
         // use scurves for navigation
@@ -327,7 +327,7 @@ bool ModeGuided::set_desired_location(const Location &destination, Location next
 }
 
 // set desired attitude
-void ModeGuided::set_desired_heading_and_speed(float yaw_angle_cd, float target_speed)
+void ModeDrawStar::set_desired_heading_and_speed(float yaw_angle_cd, float target_speed)
 {
     // initialisation and logging
     _guided_mode = SubMode::HeadingAndSpeed;
@@ -342,7 +342,7 @@ void ModeGuided::set_desired_heading_and_speed(float yaw_angle_cd, float target_
     rover.Log_Write_GuidedTarget((uint8_t)_guided_mode, Vector3f(_desired_yaw_cd, 0.0f, 0.0f), Vector3f(_desired_speed, 0.0f, 0.0f));
 }
 
-void ModeGuided::set_desired_heading_delta_and_speed(float yaw_delta_cd, float target_speed)
+void ModeDrawStar::set_desired_heading_delta_and_speed(float yaw_delta_cd, float target_speed)
 {
     // handle initialisation
     if (_guided_mode != SubMode::HeadingAndSpeed) {
@@ -353,7 +353,7 @@ void ModeGuided::set_desired_heading_delta_and_speed(float yaw_delta_cd, float t
 }
 
 // set desired velocity
-void ModeGuided::set_desired_turn_rate_and_speed(float turn_rate_cds, float target_speed)
+void ModeDrawStar::set_desired_turn_rate_and_speed(float turn_rate_cds, float target_speed)
 {
     // handle initialisation
     _guided_mode = SubMode::TurnRateAndSpeed;
@@ -369,7 +369,7 @@ void ModeGuided::set_desired_turn_rate_and_speed(float turn_rate_cds, float targ
 }
 
 // set steering and throttle (both in the range -1 to +1)
-void ModeGuided::set_steering_and_throttle(float steering, float throttle)
+void ModeDrawStar::set_steering_and_throttle(float steering, float throttle)
 {
     _guided_mode = SubMode::SteeringAndThrottle;
     _strthr_time_ms = AP_HAL::millis();
@@ -378,7 +378,7 @@ void ModeGuided::set_steering_and_throttle(float steering, float throttle)
     _have_strthr = true;
 }
 
-bool ModeGuided::start_loiter()
+bool ModeDrawStar::start_loiter()
 {
     if (rover.mode_loiter.enter()) {
         _guided_mode = SubMode::Loiter;
@@ -389,20 +389,20 @@ bool ModeGuided::start_loiter()
 
 
 // start stopping vehicle as quickly as possible
-void ModeGuided::start_stop()
+void ModeDrawStar::start_stop()
 {
     _guided_mode = SubMode::Stop;
 }
 
 // set guided timeout and movement limits
-void ModeGuided::limit_set(uint32_t timeout_ms, float horiz_max)
+void ModeDrawStar::limit_set(uint32_t timeout_ms, float horiz_max)
 {
     limit.timeout_ms = timeout_ms;
     limit.horiz_max = horiz_max;
 }
 
 // clear/turn off guided limits
-void ModeGuided::limit_clear()
+void ModeDrawStar::limit_clear()
 {
     limit.timeout_ms = 0;
     limit.horiz_max = 0.0f;
@@ -410,14 +410,14 @@ void ModeGuided::limit_clear()
 
 // initialise guided start time and location as reference for limit checking
 //  only called from AUTO mode's start_guided method
-void ModeGuided::limit_init_time_and_location()
+void ModeDrawStar::limit_init_time_and_location()
 {
     limit.start_time_ms = AP_HAL::millis();
     limit.start_loc = rover.current_loc;
 }
 
 // returns true if guided mode has breached a limit
-bool ModeGuided::limit_breached() const
+bool ModeDrawStar::limit_breached() const
 {
     // check if we have passed the timeout
     if ((limit.timeout_ms > 0) && (millis() - limit.start_time_ms >= limit.timeout_ms)) {
@@ -435,7 +435,7 @@ bool ModeGuided::limit_breached() const
 
 // returns true if GUID_OPTIONS bit set to use scurve navigation instead of position controller input shaping
 // scurves provide path planning and object avoidance but cannot handle fast updates to the destination (for fast updates use position controller input shaping)
-bool ModeGuided::use_scurves_for_navigation() const
+bool ModeDrawStar::use_scurves_for_navigation() const
 {
     return ((rover.g2.guided_options.get() & uint32_t(Options::SCurvesUsedForNavigation)) != 0);
 }

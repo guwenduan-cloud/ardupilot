@@ -153,7 +153,7 @@ public:
     friend class ModeRTL;
     friend class ModeLoiter;
     friend class ModeAvoidADSB;
-    friend class ModeGuided;
+    friend class ModeDrawStar;
     friend class ModeInitializing;
     friend class ModeManual;
     friend class ModeQStabilize;
@@ -278,7 +278,7 @@ private:
 #if HAL_ADSB_ENABLED
     ModeAvoidADSB mode_avoidADSB;
 #endif
-    ModeGuided mode_guided;
+    ModeDrawStar mode_guided;
     ModeInitializing mode_initializing;
     ModeManual mode_manual;
 #if HAL_QUADPLANE_ENABLED

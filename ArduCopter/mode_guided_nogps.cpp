@@ -10,7 +10,7 @@
 bool ModeGuidedNoGPS::init(bool ignore_checks)
 {
     // start in angle control mode
-    ModeGuided::angle_control_start();
+    ModeDrawStar::angle_control_start();
     return true;
 }
 
@@ -19,7 +19,7 @@ bool ModeGuidedNoGPS::init(bool ignore_checks)
 void ModeGuidedNoGPS::run()
 {
     // run angle controller
-    ModeGuided::angle_control_run();
+    ModeDrawStar::angle_control_run();
 }
 
 #endif
